@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice & Stone | Premium Fine Dining in Pune</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Spice & Stone is a premium fine dining restaurant in Pune offering curated flavors and unforgettable evenings. Experience our exquisite menu and elegant ambience.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #141414;
+            --gold: #c9a84c;
+            --gold-rgb: 201, 168, 76;
+            --red: #8b1a1a;
+            --text-muted: #888888;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Raleway', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+            font-family: var(--font-body);
+            color: #ffffff;
+            background-color: var(--black);
+        }
+
+        body {
+            overflow-x: hidden;
+            background-color: var(--black);
+        }
+
+        h1, h2, h3, h4, h5, h6, .brand {
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--black);
+            border-bottom: 1px solid rgba(var(--gold-rgb), 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            transition: all 0.3s ease;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            transition: color 0.3s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn span {
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+
+        /* --- Hero --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -5%;
+            left: -5%;
+            width: 110%;
+            height: 110%;
+            background: radial-gradient(circle at center, rgba(var(--gold-rgb), 0.15) 0%, var(--black) 55%);
+            animation: breathe 8s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(0.97); }
+            100% { transform: scale(1.03); }
+        }
+
+        #hero .content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 1rem;
+        }
+
+        #hero h1 {
+            font-size: 5rem;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            min-height: 6rem;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        #scramble-text::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transform: skewX(-20deg);
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        #scramble-text.shimmer::after {
+            opacity: 1;
+            animation: sweep 1.2s ease-in-out forwards;
+        }
+
+        @keyframes sweep {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        #hero p {
+            font-size: 1.3rem;
+            color: var(--gold);
+            opacity: 0.9;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: var(--font-body);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+            z-index: -1;
+        }
+
+        .cta-btn:hover {
+            color: var(--black);
+        }
+
+        .cta-btn:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* --- Floating CTA --- */
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+            background: var(--charcoal);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 1rem 2rem;
+            border-radius: 0; /* Keep it sharp for fine dining */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .floating-cta:hover {
+            background: var(--gold);
+            color: var(--black);
+            box-shadow: 0 8px 25px rgba(var(--gold-rgb), 0.3);
+        }
+
+        /* --- Global Section Styles --- */
+        section {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 1px;
+            background: var(--gold);
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .section-header h2.revealed::after {
+            width: 100%;
+        }
+
+        /* --- About / Philosophy --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text p {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            margin-bottom: 3.5rem;
+            color: #dddddd;
+            font-weight: 300;
+        }
+
+        .stats {
+            display: flex;
+            gap: 4rem;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-num {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .about-image {
+            background: var(--charcoal);
+            border: 1px solid rgba(var(--gold-rgb), 0.3);
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .parallax-inner {
+            position: absolute;
+            top: -15%;
+            left: -15%;
+            width: 130%;
+            height: 130%;
+            background-color: var(--charcoal);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.1s linear;
+        }
+
+        .parallax-inner span {
+            color: var(--gold);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Menu --- */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            padding: 0.5rem 0;
+            cursor: pointer;
+            transition: color 0.3s;
+            position: relative;
+            font-weight: 600;
+        }
+
+        .tab-btn.active {
+            color: var(--gold);
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .tab-btn.active::after {
+            width: 100%;
+        }
+
+        .menu-content {
+            display: none;
+            grid-template-columns: repeat(2, 1fr);
+            column-gap: 4rem;
+            row-gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .menu-content.active {
+            display: grid;
+            animation: fadeInMenu 0.6s ease forwards;
+        }
+
+        @keyframes fadeInMenu {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-item {
+            background: transparent;
+            padding: 1.5rem;
+            border: 1px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--charcoal);
+            z-index: -1;
+            opacity: 0.5;
+            transition: all 0.4s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.2);
+            border-color: rgba(var(--gold-rgb), 0.3);
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px dashed rgba(var(--gold-rgb), 0.3);
+            padding-bottom: 0.8rem;
+        }
+
+        .menu-item-name {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .menu-item-price {
+            color: var(--gold);
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- Gallery / Experience --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
+            z-index: 2;
+        }
+
+        /* --- Testimonials --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            perspective: 1000px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: transparent;
+            height: 300px;
+            perspective: 1000px;
+        }
+
+        .testimonial-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .testimonial-card:hover .testimonial-inner {
+            transform: rotateY(180deg);
+        }
+
+        .testimonial-front, .testimonial-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: var(--charcoal);
+            border: 1px solid rgba(var(--gold-rgb), 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2.5rem;
+            transition: border-color 0.4s;
+        }
+
+        .testimonial-card:hover .testimonial-front {
+            border-color: var(--gold);
+        }
+
+        .testimonial-back {
+            transform: rotateY(180deg);
+            border-color: var(--gold);
+            background: var(--black);
+        }
+
+        .testimonial-front h3 {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+        }
+
+        .testimonial-back p {
+            font-size: 1.1rem;
+            font-style: italic;
+            line-height: 1.8;
+            color: #dddddd;
+            font-family: var(--font-heading);
+        }
+
+        /* --- Find Us --- */
+        .find-us-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .info-block {
+            margin-bottom: 3rem;
+        }
+
+        .info-block h4 {
+            color: var(--gold);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            font-family: var(--font-body);
+        }
+
+        .info-block p {
+            font-size: 1.4rem;
+            color: #ffffff;
+            font-family: var(--font-heading);
+            letter-spacing: 1px;
+        }
+
+        .reserve-box {
+            background: var(--charcoal);
+            border: 1px solid var(--gold);
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .reserve-box::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px dashed rgba(var(--gold-rgb), 0.3);
+            pointer-events: none;
+        }
+
+        .reserve-box p {
+            font-size: 1.8rem;
+            font-family: var(--font-heading);
+            color: #ffffff;
+            margin-bottom: 2.5rem;
+            line-height: 1.5;
+            letter-spacing: 1px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--black);
+            padding: 4rem 5% 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(var(--gold-rgb), 0.2);
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-muted {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1024px) {
+            .menu-content { grid-template-columns: 1fr; }
+            #hero h1 { font-size: 4rem; }
+            .section-header h2 { font-size: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: flex; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--black);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .nav-links.active { right: 0; }
+            .nav-links li { margin: 1.5rem 0; }
+            .nav-links a { font-size: 1.2rem; }
+            
+            .about-grid, .find-us-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .gallery-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            
+            #hero h1 { font-size: 2.8rem; }
+            #hero p { font-size: 1rem; }
+            .stats { flex-direction: column; gap: 2rem; align-items: center; text-align: center; }
+            .stat-item { text-align: center; }
+            .menu-tabs { flex-direction: column; align-items: center; gap: 1.5rem; }
+            .reserve-box { padding: 3rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="brand">Spice & Stone</div>
+        <div class="mobile-menu-btn" id="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#philosophy">Philosophy</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#visit-us">Visit Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <header id="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="content">
+            <h1 id="scramble-text">Where Every Bite Tells a Story</h1>
+            <p>Premium dining. Curated flavors. Unforgettable evenings.</p>
+            <a href="#visit-us" class="cta-btn">Reserve a Table</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="philosophy">
+        <div class="section-header">
+            <h2>Our Philosophy</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>At Spice & Stone, we believe dining is not just about food &mdash; it is about the moment. Every dish is crafted with intention, every ingredient chosen with care. We do not serve meals. We create memories.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-num" data-target="1200" data-suffix="+">0</div>
+                        <div class="stat-label">Guests Served</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num" data-target="4.9" data-suffix=" Star">0</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+            </div>
+            <img src="about.webp" alt="Spice & Stone Interior" style="width:100%; height:450px; object-fit:cover; border-radius:4px; border: 1px solid rgba(201,168,76,0.3);">
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="section-header">
+            <h2>Our Menu</h2>
+        </div>
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="switchTab('starters')"><img src="menu-starters.webp" alt="Starters" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover; margin-right: 8px; vertical-align: middle;">Starters</button>
+            <button class="tab-btn" onclick="switchTab('main-course')"><img src="menu-mains.webp" alt="Main Course" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover; margin-right: 8px; vertical-align: middle;">Main Course</button>
+            <button class="tab-btn" onclick="switchTab('cocktails')"><img src="menu-cocktails.webp" alt="Signature Cocktails" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover; margin-right: 8px; vertical-align: middle;">Signature Cocktails</button>
+            <button class="tab-btn" onclick="switchTab('desserts')"><img src="menu-desserts.webp" alt="Desserts" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover; margin-right: 8px; vertical-align: middle;">Desserts</button>
+        </div>
+
+        <div class="menu-container">
+            <!-- Starters -->
+            <div class="menu-content active" id="starters">
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Tandoori Platter</span><span class="menu-item-price">₹450</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Grilled Prawns</span><span class="menu-item-price">₹580</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Paneer Tikka</span><span class="menu-item-price">₹320</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Mushroom Galette</span><span class="menu-item-price">₹380</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Stuffed Mushrooms</span><span class="menu-item-price">₹290</span></div></div>
+            </div>
+
+            <!-- Main Course -->
+            <div class="menu-content" id="main-course">
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Butter Chicken</span><span class="menu-item-price">₹480</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Grilled Salmon</span><span class="menu-item-price">₹680</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Dal Makhani</span><span class="menu-item-price">₹320</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Lamb Rogan Josh</span><span class="menu-item-price">₹580</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Paneer Makhani</span><span class="menu-item-price">₹360</span></div></div>
+            </div>
+
+            <!-- Signature Cocktails -->
+            <div class="menu-content" id="cocktails">
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Old Fashioned</span><span class="menu-item-price">₹420</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Spice Martini</span><span class="menu-item-price">₹380</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Mango Tango</span><span class="menu-item-price">₹340</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Dark Negroni</span><span class="menu-item-price">₹450</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Stone Sour</span><span class="menu-item-price">₹360</span></div></div>
+            </div>
+
+            <!-- Desserts -->
+            <div class="menu-content" id="desserts">
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Gulab Jamun Cheesecake</span><span class="menu-item-price">₹280</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Dark Chocolate Fondant</span><span class="menu-item-price">₹320</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saffron Panna Cotta</span><span class="menu-item-price">₹260</span></div></div>
+                <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Kulfi Brûlée</span><span class="menu-item-price">₹240</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="experience">
+        <div class="section-header">
+            <h2>The Experience</h2>
+        </div>
+        <div class="gallery-grid">
+            <img src="gallery1.webp" alt="Spice & Stone Experience 1" class="gallery-img">
+            <img src="gallery2.webp" alt="Spice & Stone Experience 2" class="gallery-img">
+            <img src="gallery3.webp" alt="Spice & Stone Experience 3" class="gallery-img">
+            <img src="gallery4.webp" alt="Spice & Stone Experience 4" class="gallery-img">
+            <img src="gallery5.webp" alt="Spice & Stone Experience 5" class="gallery-img">
+            <img src="gallery6.webp" alt="Spice & Stone Experience 6" class="gallery-img">
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="section-header">
+            <h2>What Our Guests Say</h2>
+        </div>
+        <div class="testimonials-grid">
+            <!-- Card 1 -->
+            <div class="testimonial-card">
+                <div class="testimonial-inner">
+                    <div class="testimonial-front">
+                        <h3>Arjun M.</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                    <div class="testimonial-back">
+                        <p>"The lamb rogan josh was unlike anything I have had in Pune. The ambience matched every bit of the food. A truly special evening."</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="testimonial-card">
+                <div class="testimonial-inner">
+                    <div class="testimonial-front">
+                        <h3>Kavya R.</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                    <div class="testimonial-back">
+                        <p>"Brought my parents here for their anniversary. The staff, the food, the atmosphere &mdash; everything was perfect. We will be back."</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="testimonial-card">
+                <div class="testimonial-inner">
+                    <div class="testimonial-front">
+                        <h3>Vikram S.</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                    <div class="testimonial-back">
+                        <p>"The Spice Martini alone is worth the visit. But the dark chocolate fondant sealed the deal. Exceptional from start to finish."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Find Us Section -->
+    <section id="visit-us">
+        <div class="section-header">
+            <h2>Visit Us</h2>
+        </div>
+        <div class="find-us-grid">
+            <div class="find-us-info">
+                <div class="info-block">
+                    <h4>Address</h4>
+                    <p>Pune, Maharashtra</p>
+                </div>
+                <div class="info-block">
+                    <h4>Phone</h4>
+                    <p>98XXX XXXXX</p>
+                </div>
+                <div class="info-block">
+                    <h4>Hours</h4>
+                    <p>Mon–Sun: 12:00 PM – 11:30 PM</p>
+                </div>
+            </div>
+            <div class="reserve-box">
+                <p>Reserve your table by calling us or simply walk in. We look forward to hosting you.</p>
+                <a href="#" class="cta-btn">Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Spice & Stone &mdash; Pune</div>
+        <div class="footer-muted">Website crafted by AI Web Studio | aiwebstudio.online</div>
+    </footer>
+
+    <!-- Floating CTA -->
+    <a href="#visit-us" class="floating-cta">Contact Now</a>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Scramble Text Effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const scrambleEl = document.getElementById('scramble-text');
+            const originalText = scrambleEl.innerText;
+            // Prevent layout shift by making initial text invisible
+            scrambleEl.innerHTML = originalText.split('').map(l => `<span style="opacity: 0;">${l}</span>`).join('');
+            
+            // Softer characters: only uppercase letters, no symbols
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            let iteration = 0;
+            
+            // Start effect shortly after load
+            setTimeout(() => {
+                const scrambleInterval = setInterval(() => {
+                    scrambleEl.innerHTML = originalText.split('').map((letter, index) => {
+                        if (index < Math.floor(iteration)) {
+                            return letter;
+                        }
+                        // Only 2-3 characters scrambling at any given time
+                        if (index < Math.floor(iteration) + 3) {
+                            if (letter === ' ') return ' ';
+                            return chars[Math.floor(Math.random() * chars.length)];
+                        }
+                        // The rest remain invisible
+                        return `<span style="opacity: 0;">${letter}</span>`;
+                    }).join('');
+
+                    if (iteration >= originalText.length) {
+                        clearInterval(scrambleInterval);
+                        scrambleEl.innerHTML = originalText;
+                        setTimeout(() => {
+                            scrambleEl.classList.add('shimmer');
+                        }, 2500); // Trigger shimmer sweep after 2.5s delay
+                    }
+                    // Slower pace: feels more deliberate and calm
+                    iteration += 0.4; 
+                }, 60);
+            }, 500);
+        });
+
+        // Hero Gold Particle Dust Canvas
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('hero-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height;
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            const particles = [];
+            for (let i = 0; i < 60; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 1.5 + 1, // 1px to 2.5px
+                    speedY: Math.random() * 0.5 + 0.2
+                });
+            }
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, width, height);
+                
+                particles.forEach(p => {
+                    // Fade out smoothly in the top 20% of the screen
+                    let fadePoint = height * 0.2;
+                    let opacityRatio = p.y < fadePoint ? Math.max(0, p.y / fadePoint) : 1;
+                    
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(201, 168, 76, ${0.6 * opacityRatio})`;
+                    ctx.shadowBlur = 6;
+                    ctx.shadowColor = '#c9a84c';
+                    ctx.fill();
+
+                    p.y -= p.speedY;
+
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+                });
+                requestAnimationFrame(drawParticles);
+            }
+            drawParticles();
+        });
+
+        // 2. Gold Line Reveal & Stats Counter with Intersection Observer
+        document.addEventListener('DOMContentLoaded', () => {
+            // Section Headings Observer
+            const sectionHeadings = document.querySelectorAll('.section-header h2');
+            const headingObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, { threshold: 0.2 });
+            
+            sectionHeadings.forEach(h => headingObserver.observe(h));
+
+            // Stats Counter Observer
+            const statNums = document.querySelectorAll('.stat-num');
+            let hasCounted = false;
+
+            const statObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !hasCounted) {
+                        hasCounted = true;
+                        statNums.forEach(numEl => {
+                            const target = parseFloat(numEl.getAttribute('data-target'));
+                            const suffix = numEl.getAttribute('data-suffix') || '';
+                            const isFloat = numEl.getAttribute('data-target').includes('.');
+                            
+                            const duration = 2000; // 2 seconds
+                            const frameRate = 30; // ms per frame
+                            const totalFrames = duration / frameRate;
+                            let currentFrame = 0;
+
+                            const counter = setInterval(() => {
+                                currentFrame++;
+                                // easeOutQuad formula for smoother counter
+                                const progress = currentFrame / totalFrames;
+                                const easeOut = 1 - (1 - progress) * (1 - progress);
+                                const currentVal = target * easeOut;
+                                
+                                if(isFloat) {
+                                    numEl.innerText = currentVal.toFixed(1) + suffix;
+                                } else {
+                                    numEl.innerText = Math.floor(currentVal) + suffix;
+                                }
+
+                                if (currentFrame >= totalFrames) {
+                                    clearInterval(counter);
+                                    numEl.innerText = target + suffix;
+                                }
+                            }, frameRate);
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statsContainer = document.querySelector('.stats');
+            if (statsContainer) statObserver.observe(statsContainer);
+        });
+
+        // 3. Parallax Effect for About Image
+        window.addEventListener('scroll', () => {
+            const parallaxImages = document.querySelectorAll('.parallax-inner');
+            parallaxImages.forEach(img => {
+                const rect = img.parentElement.getBoundingClientRect();
+                // Calculate distance from center of viewport
+                const centerOffset = (window.innerHeight / 2) - (rect.top + rect.height / 2);
+                // Move opposite to scroll direction slightly
+                img.style.transform = `translateY(${centerOffset * 0.15}px)`;
+            });
+        });
+
+        // 4. Menu Tabs Logic
+        function switchTab(tabId) {
+            // Remove active classes
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.menu-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active classes to selected
+            document.querySelector(`[onclick="switchTab('${tabId}')"]`).classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // 5. Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 6. Sticky Navbar Background adjustment on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 10, 10, 0.95)';
+                nav.style.backdropFilter = 'blur(10px)';
+            } else {
+                nav.style.background = 'var(--black)';
+                nav.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
